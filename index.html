@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Comandos Básicos - Ubuntu Server</title>
+    <style>
+        /* CSS Básico para uma boa legibilidade */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 25px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #3498db;
+            margin-top: 30px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+        h3 {
+            color: #2980b9;
+            margin-top: 25px;
+        }
+        p, li {
+            font-size: 16px;
+        }
+        /* Estilo para blocos de comando (caixa preta) */
+        pre {
+            background-color: #2d2d2d;
+            color: #f1f1f1;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 15px;
+        }
+        /* Estilo para comandos/nomes de arquivo no meio do texto */
+        code {
+            background-color: #eef1f3;
+            color: #c0392b;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.95em;
+        }
+        .intro, .warning, .tip {
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            border-left-width: 5px;
+            border-left-style: solid;
+        }
+        .intro {
+            background-color: #e7f3fe;
+            border-color: #3498db;
+        }
+        .warning {
+            background-color: #fef6e6;
+            border-color: #f39c12;
+            font-weight: bold;
+        }
+        .tip {
+            background-color: #e6f9e6;
+            border-color: #2ecc71;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Guia de Comandos Básicos do Linux Ubuntu Server</h1>
+
+        <div class="intro">
+            <p>Este guia é uma introdução aos comandos essenciais do terminal (shell) do Linux, com foco no Ubuntu Server. O terminal é uma interface de linha de comando (CLI) onde você digita comandos para interagir com o sistema operacional.</p>
+        </div>
+
+        <h2>O Prompt de Comando e o Superusuário (root)</h2>
+        <p>Você verá um "prompt" que se parece com <code>aluno@servidor:~$</code>. Isso indica:</p>
+        <ul>
+            <li><code>aluno</code>: Seu nome de usuário.</li>
+            <li><code>servidor</code>: O nome da máquina (hostname).</li>
+            <li><code>~</code>: O diretório atual (<code>~</code> é um atalho para seu diretório "home").</li>
+            <li><code>$</code>: Indica que você é um usuário comum.</li>
+        </ul>
+        <p>Alguns comandos exigem privilégios de administrador (chamado de "root"). Para executá-los, usamos o comando <code>sudo</code> (SuperUser DO).</p>
+        <p>O prompt do usuário root é geralmente um <code>#</code>. Você pode se tornar root permanentemente (não recomendado para iniciantes) com <code>sudo su</code>.</p>
+
+        <h2>1. Navegação no Sistema de Arquivos</h2>
+        <p>Para se mover pelo sistema de arquivos do Linux.</p>
+
+        <h3><code>pwd</code> (Print Working Directory)</h3>
+        <p>Mostra o caminho completo do diretório em que você está agora.</p>
+        <pre>$ pwd</pre>
+        <p><strong>Exemplo de Saída:</strong></p>
+        <pre>/home/aluno</pre>
+
+        <h3><code>ls</code> (List)</h3>
+        <p>Lista o conteúdo (arquivos e diretórios) do diretório atual.</p>
+        <pre>$ ls</pre>
+        <p><strong>Opções comuns:</strong></p>
+        <ul>
+            <li><code>ls -l</code>: Lista em formato "longo", mostrando permissões, proprietário, tamanho e data.</li>
+            <li><code>ls -a</code>: Lista todos os arquivos, incluindo os ocultos (que começam com <code>.</code>).</li>
+            <li><code>ls -la</code>: Combinação das duas opções acima. Muito comum.</li>
+        </ul>
+        <pre>$ ls -la</pre>
+
+        <h3><code>cd</code> (Change Directory)</h3>
+        <p>Muda para outro diretório.</p>
+        <pre>$ cd /var/log</pre>
+        <p><strong>Atalhos importantes:</strong></p>
+        <ul>
+            <li><code>cd ..</code>: Sobe um nível no diretório (vai para o diretório "pai").</li>
+            <li><code>cd ~</code>: Volta para o seu diretório "home" (o mesmo que <code>cd</code> sozinho).</li>
+            <li><code>cd /</code>: Vai para o diretório raiz (o topo do sistema de arquivos).</li>
+        </ul>
+
+        <h2>2. Criação e Manipulação de Arquivos e Diretórios</h2>
+        <p>Como criar, mover, copiar e apagar.</p>
+
+        <h3><code>touch</code></h3>
+        <p>Cria um arquivo vazio ou atualiza a data de modificação de um arquivo existente.</p>
+        <pre>$ touch novo_arquivo.txt</pre>
+
+        <h3><code>mkdir</code> (Make Directory)</h3>
+        <p>Cria um novo diretório (pasta).</p>
+        <pre>$ mkdir minha_pasta</pre>
+        <p>Para criar diretórios "aninhados" (um dentro do outro) de uma só vez, use <code>-p</code>:</p>
+        <pre>$ mkdir -p projetos/ano_2025/relatorios</pre>
+
+        <h3><code>cp</code> (Copy)</h3>
+        <p>Copia arquivos ou diretórios.</p>
+        <p><strong>Sintaxe:</strong> <code>cp [origem] [destino]</code></p>
+        <pre>$ cp arquivo.txt copia_arquivo.txt</pre>
+        <p>Para copiar um diretório inteiro, você <strong>precisa</strong> usar a opção <code>-r</code> (recursivo).</p>
+        <pre>$ cp -r minha_pasta/ backup_pasta/</pre>
+
+        <h3><code>mv</code> (Move)</h3>
+        <p>Move ou <strong>renomeia</strong> arquivos e diretórios.</p>
+        <p><strong>Para renomear:</strong></p>
+        <pre>$ mv antigo_nome.txt novo_nome.txt</pre>
+        <p><strong>Para mover:</strong></p>
+        <pre>$ mv novo_nome.txt minha_pasta/</pre>
+
+        <h3><code>rm</code> (Remove)</h3>
+        <p>Apaga arquivos.</p>
+        <div class="warning">
+            <strong>Atenção!</strong> O comando <code>rm</code> é permanente. Não existe "Lixeira" no terminal. Use com extremo cuidado.
+        </div>
+        <pre>$ rm arquivo_para_apagar.txt</pre>
+        <p><strong>Para apagar um diretório e todo o seu conteúdo</strong>, use <code>-r</code> (recursivo) e <code>-f</code> (forçar, ignora avisos):</p>
+        <pre>$ rm -rf diretorio_inteiro/</pre>
+
+        <h3><code>rmdir</code> (Remove Directory)</h3>
+        <p>Apaga um diretório, mas <strong>somente se ele estiver vazio</strong>.</p>
+        <pre>$ rmdir pasta_vazia</pre>
+
+        <h2>3. Visualização de Arquivos de Texto</h2>
+        <p>Como ler o conteúdo de arquivos de configuração, logs, etc.</p>
+
+        <h3><code>cat</code> (Concatenate)</h3>
+        <p>Despeja o conteúdo inteiro de um arquivo no terminal. Útil para arquivos curtos.</p>
+        <pre>$ cat /etc/hostname</pre>
+
+        <h3><code>less</code></h3>
+        <p>O visualizador de arquivos mais comum. Permite navegar pelo texto (para cima e para baixo) usando as setas. É ideal para arquivos longos.</p>
+        <pre>$ less /var/log/syslog</pre>
+        <p><strong>Para sair do <code>less</code>, aperte a tecla <code>q</code>.</strong></p>
+
+        <h3><code>head</code></h3>
+        <p>Mostra as 10 primeiras linhas de um arquivo.</p>
+        <pre>$ head /var/log/syslog</pre>
+        <p>Para ver um número diferente de linhas (ex: 5):</p>
+        <pre>$ head -n 5 /var/log/syslog</pre>
+
+        <h3><code>tail</code></h3>
+        <p>Mostra as 10 últimas linhas de um arquivo. Muito usado para ver os logs mais recentes.</p>
+        <pre>$ tail /var/log/syslog</pre>
+        <div class="tip">
+            <strong>Dica Pro:</strong> Use <code>tail -f</code> (follow) para monitorar um arquivo em tempo real. Novas linhas que aparecem no arquivo serão mostradas no seu terminal. (Pressione <code>Ctrl+C</code> para sair).
+            <pre>$ tail -f /var/log/syslog</pre>
+        </div>
+
+        <h2>4. Gerenciamento de Pacotes (APT)</h2>
+        <p>O Ubuntu usa o <code>apt</code> (Advanced Package Tool) para instalar, atualizar e remover softwares. Quase sempre requer <code>sudo</code>.</p>
+
+        <h3><code>apt update</code></h3>
+        <p><strong>Passo 1 (Obrigatório):</strong> Atualiza a lista local de pacotes disponíveis nos repositórios. Não atualiza os programas, apenas a "lista de compras".</p>
+        <pre>$ sudo apt update</pre>
+
+        <h3><code>apt upgrade</code></h3>
+        <p><strong>Passo 2:</strong> Atualiza (faz o "upgrade") todos os pacotes já instalados no sistema para suas versões mais recentes.</p>
+        <pre>$ sudo apt upgrade</pre>
+
+        <h3><code>apt install</code></h3>
+        <p>Instala um novo pacote (software).</p>
+        <pre>$ sudo apt install nginx</pre>
+
+        <h3><code>apt remove</code></h3>
+        <p>Remove (desinstala) um pacote.</p>
+        <pre>$ sudo apt remove nginx</pre>
+
+        <h2>5. Permissões de Arquivos</h2>
+        <p>O Linux controla quem pode ler, escrever (modificar) ou executar um arquivo.</p>
+        <p>Ao usar <code>ls -l</code>, você vê algo como <code>-rwxr-xr-x</code>:</p>
+        <ul>
+            <li>O primeiro <code>-</code> indica que é um arquivo (seria <code>d</code> para diretório).</li>
+            <li><code>rwx</code>: Permissões do <strong>Dono</strong> (Read, Write, Execute).</li>
+            <li><code>r-x</code>: Permissões do <strong>Grupo</strong> (Read, Execute).</li>
+            <li><code>r-x</code>: Permissões de <strong>Outros</strong> (Read, Execute).</li>
+        </ul>
+
+        <h3><code>chmod</code> (Change Mode)</h3>
+        <p>Muda as permissões de um arquivo. Muito usado para tornar scripts executáveis.</p>
+        <p><strong>Método simbólico (mais fácil):</strong></p>
+        <ul>
+            <li><code>u</code> (user/dono), <code>g</code> (group), <code>o</code> (others), <code>a</code> (all)</li>
+            <li><code>+</code> (adicionar), <code>-</code> (remover)</li>
+            <li><code>r</code> (read), <code>w</code> (write), <code>x</code> (execute)</li>
+        </ul>
+        <p><strong>Exemplo:</strong> Adicionar permissão de execução (<code>x</code>) para o dono (<code>u</code>) em um script.</p>
+        <pre>$ chmod u+x meu_script.sh</pre>
+        <p>Agora você pode executá-lo com: <code>./meu_script.sh</code></p>
+
+        <h3><code>chown</code> (Change Owner)</h3>
+        <p>Muda o dono e/ou o grupo de um arquivo/diretório. (Requer <code>sudo</code>).</p>
+        <p><strong>Sintaxe:</strong> <code>chown [novo_dono]:[novo_grupo] [arquivo]</code></p>
+        <pre>$ sudo chown www-data:www-data /var/www/html/index.html</pre>
+
+        <h2>6. Comandos Úteis do Sistema e Rede</h2>
+        
+        <h3><code>whoami</code></h3>
+        <p>Mostra com qual usuário você está logado no momento.</p>
+        <pre>$ whoami</pre>
+
+        <h3><code>ip addr</code></h3>
+        <p>Mostra as informações de rede e endereços IP das interfaces (placas de rede) do servidor.</p>
+        <pre>$ ip addr show</pre>
+
+        <h3><code>ping</code></h3>
+        <p>Testa a conectividade de rede com outro host (servidor ou site). (Pressione <code>Ctrl+C</code> para parar).</p>
+        <pre>$ ping 8.8.8.8</pre>
+
+        <h3><code>df</code> (Disk Free)</h3>
+        <p>Mostra o uso do espaço em disco. Use <code>-h</code> (human-readable) para ver em GB, MB, etc.</p>
+        <pre>$ df -h</pre>
+
+        <h3><code>free</code></h3>
+        <p>Mostra o uso da memória RAM e Swap. Use <code>-h</code> (human-readable).</p>
+        <pre>$ free -h</pre>
+
+        <h3><code>reboot</code> e <code>shutdown</code></h3>
+        <p>Reinicia ou desliga o servidor. Requer <code>sudo</code>.</p>
+        <pre>$ sudo reboot</pre>
+        <pre>$ sudo shutdown now</pre>
+
+        <h2>7. Editor de Texto de Terminal: <code>nano</code></h2>
+        <p>Para editar arquivos de configuração diretamente no terminal, <code>nano</code> é o editor mais amigável para iniciantes.</p>
+        <p><strong>Para abrir ou criar um arquivo:</strong></p>
+        <pre>$ nano meu_arquivo.txt</pre>
+        <p>Dentro do <code>nano</code>, os comandos principais aparecem na parte inferior da tela. O símbolo <code>^</code> significa a tecla <strong>Ctrl</strong>.</p>
+        <ul>
+            <li><code>^O</code> (Ctrl + O): "Write Out" - Salvar o arquivo.</li>
+            <li><code>^X</code> (Ctrl + X): "Exit" - Sair do editor.</li>
+        </ul>
+
+        <h2>Resumo dos Comandos Essenciais</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Comando</th>
+                    <th>Função Principal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>pwd</code></td>
+                    <td>Mostra o diretório atual.</td>
+                </tr>
+                <tr>
+                    <td><code>ls -la</code></td>
+                    <td>Lista todos os arquivos com detalhes.</td>
+                </tr>
+                <tr>
+                    <td><code>cd [caminho]</code></td>
+                    <td>Muda de diretório.</td>
+                </tr>
+                <tr>
+                    <td><code>touch [arquivo]</code></td>
+                    <td>Cria um arquivo vazio.</td>
+                </tr>
+                <tr>
+                    <td><code>mkdir [diretorio]</code></td>
+                    <td>Cria um diretório.</td>
+                </tr>
+                <tr>
+                    <td><code>cp [origem] [destino]</code></td>
+                    <td>Copia. (Use <code>-r</code> para diretórios).</td>
+                </tr>
+                <tr>
+                    <td><code>mv [origem] [destino]</code></td>
+                    <td>Move ou renomeia.</td>
+                </tr>
+                <tr>
+                    <td><code>rm [arquivo]</code></td>
+                    <td>Apaga um arquivo. (Use <code>-rf</code> para diretórios).</td>
+                </tr>
+                <tr>
+                    <td><code>cat [arquivo]</code></td>
+                    <td>Mostra o conteúdo de arquivos curtos.</td>
+                </tr>
+                <tr>
+                    <td><code>less [arquivo]</code></td>
+                    <td>Visualiza arquivos longos (aperte <code>q</code> para sair).</td>
+                </tr>
+                <tr>
+                    <td><code>sudo [comando]</code></td>
+                    <td>Executa um comando como superusuário.</td>
+                </tr>
+                <tr>
+                    <td><code>sudo apt update</code></td>
+                    <td>Atualiza a lista de pacotes.</td>
+                </tr>
+                <tr>
+                    <td><code>sudo apt install [pacote]</code></td>
+                    <td>Instala um software.</td>
+                </tr>
+                <tr>
+                    <td><code>ip addr</code></td>
+                    <td>Mostra informações de rede (IP).</td>
+                </tr>
+                <tr>
+                    <td><code>df -h</code></td>
+                    <td>Mostra o uso do disco.</td>
+                </tr>
+                <tr>
+                    <td><code>free -h</code></td>
+                    <td>Mostra o uso da memória RAM.</td>
+                </tr>
+                <tr>
+                    <td><code>nano [arquivo]</code></td>
+                    <td>Abre o editor de texto <code>nano</code>.</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div></body>
+</html>
